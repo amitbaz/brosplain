@@ -76,19 +76,6 @@ New ideas are hard to take in when they come as a wall of abstract text full of 
 
 The full rules are in [SKILL.md](./SKILL.md).
 
-## Tune it
-
-Fork, edit `SKILL.md` (its "Where you are" section says how each moment is picked), then swap your copy in:
-
-```bash
-claude plugin uninstall brosplain            # drop the upstream copy first:
-claude plugin marketplace remove brosplain   # fork and upstream share both names
-claude plugin marketplace add <your-username>/brosplain
-claude plugin install brosplain@brosplain
-```
-
-Restart your coding assistant, then re-invoke `/brosplain:brosplain`.
-
 ## Contributing
 
 Improvements to the skill, the scene rules, the evals and the languages are welcome. Read [CLAUDE.md](CLAUDE.md) for the rules that came from user feedback and how to run the evals before opening a pull request.
