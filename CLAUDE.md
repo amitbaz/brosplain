@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A single Claude Code skill, `brosplain`. The repo root **is** the skill directory: `SKILL.md` is the product, and Claude reads it whenever someone runs `/brosplain <topic or link>`. It's installed by a symlink, `~/.claude/skills/brosplain -> <this repo>`, so edits take effect on the next invocation with no build step.
 
+Claude Code users can also install it as a plugin. The repo is its own one-plugin marketplace: `.claude-plugin/plugin.json` sets `"skills": "./"`, so the root `SKILL.md` is the plugin's only skill, and `.claude-plugin/marketplace.json` lists that plugin with `"source": "./"`. Install with `/plugin marketplace add amitbaz/brosplain`, then `/plugin install brosplain@brosplain`. Plugin skills are namespaced, so it's called as `/brosplain:brosplain`. Check the manifests with `claude plugin validate .`.
+
+Other people install it with the `skills` CLI (`npx skills add amitbaz/brosplain -g -a claude-code codex antigravity`), for Claude Code, Codex and Antigravity. The CLI finds the root `SKILL.md` and copies the whole repo (minus `.git` and `__pycache__`) into each agent's skills folder, so keep the root lean. Keep `SKILL.md` agent-neutral too: say "the assistant", not "Claude", and refer to scripts by `<this skill's directory>`, never a `~/.claude` path.
+
 The skill turns any topic or article into an in-character conversation. Claude plays the user's know-it-all friend ("bro") in a random everyday-life scene and explains the idea in simple words, turn by turn, with a fixed color/marker layout for the terminal.
 
 ## Commands

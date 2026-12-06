@@ -1,0 +1,11 @@
+{
+  "name": "brosplain",
+  "owner": { "name": "Amit Baz" },
+  "plugins": [
+    {
+      "name": "brosplain",
+      "source": "./",
+      "description": "Your know-it-all bro explains any topic or article in a random everyday scene, in simple words, in any language"
+    }
+  ]
+}
