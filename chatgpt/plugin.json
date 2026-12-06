@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "brosplain",
+  "version": "1.0.0",
+  "description": "Your know-it-all bro explains any topic or article in a random everyday scene, in simple words, in any language",
+  "author": { "name": "Amit Baz", "url": "https://github.com/amitbaz" },
+  "homepage": "https://github.com/amitbaz/brosplain",
+  "repository": "https://github.com/amitbaz/brosplain",
+  "license": "MIT",
+  "keywords": ["explain", "learning", "roleplay", "articles", "simple language"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "brosplain",
+        "shortDescription": "Your bro explains anything",
+        "longDescription": "Give it a topic, a question or a link, and your know-it-all old friend explains it in a relaxed chat. Every time is a new everyday scene: doing the laundry, stuck in traffic, waiting for pizza. Your bro uses simple words and everyday examples, explains every new term the first time it comes up, and goes one short turn at a time, so you can ask, push back or change direction. Never a lecture.\n\nWorks in any language, written the way a native speaker would, including right-to-left languages. Good for people learning something new, reading an article in a field they don't know, or using a language that isn't their first one.\n\nLimits: it explains, it doesn't replace expert advice. If a link is behind a paywall or a login, your bro will say so and ask you to paste the text. Say \"out of character\" at any time to get a normal answer.",
+        "developerName": "Amit Baz",
+        "category": "Education",
+        "websiteURL": "https://github.com/amitbaz/brosplain",
+        "supportURL": "https://github.com/amitbaz/brosplain/issues",
+        "privacyPolicyURL": "https://github.com/amitbaz/brosplain/blob/main/chatgpt/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/amitbaz/brosplain/blob/main/LICENSE",
+        "defaultPrompt": [
+          "Brosplain how credit scores work",
+          "Brosplain what inflation is",
+          "Brosplain this article to me: "
+        ],
+        "brandColor": "#EE4F5F",
+        "brandColorDark": "#EE4F5F",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

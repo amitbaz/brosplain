@@ -8,6 +8,8 @@ A single Claude Code skill, `brosplain`. The repo root **is** the skill director
 
 Claude Code users can also install it as a plugin. The repo is its own one-plugin marketplace: `.claude-plugin/plugin.json` sets `"skills": "./"`, so the root `SKILL.md` is the plugin's only skill, and `.claude-plugin/marketplace.json` lists that plugin with `"source": "./"`. Install with `/plugin marketplace add amitbaz/brosplain`, then `/plugin install brosplain@brosplain`. Plugin skills are namespaced, so it's called as `/brosplain:brosplain`. Check the manifests with `claude plugin validate .`.
 
+ChatGPT users get it as a plugin from the ChatGPT plugin directory, or as a custom GPT. Both live in `chatgpt/` (see "ChatGPT version" below).
+
 Other people install it with the `skills` CLI (`npx skills add amitbaz/brosplain -g -a claude-code codex antigravity`), for Claude Code, Codex and Antigravity. The CLI finds the root `SKILL.md` and copies the whole repo (minus `.git` and `__pycache__`) into each agent's skills folder, so keep the root lean. Keep `SKILL.md` agent-neutral too: say "the assistant", not "Claude", and refer to scripts by `<this skill's directory>`, never a `~/.claude` path.
 
 The skill turns any topic or article into an in-character conversation. Claude plays the user's know-it-all friend ("bro") in a random everyday-life scene and explains the idea in simple words, turn by turn, with a fixed color/marker layout for the terminal.
@@ -47,7 +49,18 @@ The terminal layout contract is the table in `SKILL.md` under "How it looks on s
 - `diff` blocks show contrasts.
 - 💡 plus bold underlined text is the key line.
 
-`evals/`, `scripts/set_the_scene.py`, the example in `SKILL.md` and the "After" sample in `README.md` all depend on this contract, so change them together. `INSTALL.md` holds the install steps per agent; keep it in step with the manifests in `.claude-plugin/`. The README logo lives in `.github/assets/`: edit `logo.svg`, then re-render with `rsvg-convert -w 800 logo.svg -o logo.png` (the bubble text uses Chalkboard SE, which ships with macOS).
+`evals/`, `scripts/set_the_scene.py`, the example in `SKILL.md`, the "After" sample in `README.md` and `chatgpt/instructions.md` all depend on this contract, so change them together.
+
+**ChatGPT version.** `chatgpt/instructions.md` is the text pasted into a custom GPT's or a ChatGPT Project's **Instructions** box, with `SKILL.md` and `scripts/set_the_scene.py` uploaded as knowledge files (steps in `INSTALL.md`). It's a condensed copy of the rules, because the GPT instructions box holds at most 8,000 characters (check with `wc -m chatgpt/instructions.md`). It tells the model to treat `SKILL.md` as the full rulebook and overrides the terminal-only parts: it runs the dice through ChatGPT's Python tool from `/mnt/data`, fetches links with web search, and skips `underline.py` and `rtl.py` (the 💡 line is bold only, and right-to-left text is left to ChatGPT's web page, which renders Markdown itself; this hasn't been tested with Hebrew yet). When you change a rule in `SKILL.md`, update this file too.
+
+**ChatGPT plugin directory.** The skill is also packaged as a skills-only ChatGPT plugin (no MCP server). OpenAI wants `plugin.json` at the ZIP root and the skill under `skills/brosplain/`, which doesn't match this repo's layout, so `python3 chatgpt/build_plugin.py` assembles `dist/brosplain-chatgpt-<version>.zip` from `chatgpt/plugin.json`, `SKILL.md`, `scripts/*.py` and `.github/assets/icon.png`, after checking the listing limits (display name and short description at most 30 characters, up to 3 starter prompts, and so on). `dist/` is gitignored. To release:
+
+1. Bump `version` in `chatgpt/plugin.json` (every update needs a new ZIP and a new version).
+2. Run `python3 chatgpt/build_plugin.py`.
+3. Upload the ZIP at [platform.openai.com/plugins](https://platform.openai.com/plugins), fix anything the **Metadata & Skills** checks flag, and submit for review. Publishing needs a verified individual or business identity in the OpenAI organization's settings.
+4. After approval, publish from the dashboard.
+
+The icon is `.github/assets/icon.svg`, a square crop of the logo's head without the speech bubble. Re-render with `rsvg-convert -w 512 icon.svg -o icon.png`. `chatgpt/PRIVACY.md` is the privacy policy the listing links to; keep it true if the skill ever starts sending data anywhere. `INSTALL.md` holds the install steps per agent; keep it in step with the manifests in `.claude-plugin/`. The README logo lives in `.github/assets/`: edit `logo.svg`, then re-render with `rsvg-convert -w 800 logo.svg -o logo.png` (the bubble text uses Chalkboard SE, which ships with macOS).
 
 ## Rules that came from the user's feedback
 

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="190 150 420 420">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+
+  <rect x="190" y="150" width="420" height="420" rx="90" fill="#FFF4E8"/>
+  <g filter="url(#sketch)" stroke="#2A2320" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- body: tweed blazer -->
+    <path d="M230 1000 L250 660 Q262 590 360 572 L440 572 Q538 590 550 660 L570 1000 Z" fill="#C79A6B"/>
+    <!-- turtleneck showing between the lapels -->
+    <path d="M360 572 L400 720 L440 572 Z" fill="#34333F"/>
+    <!-- lapels -->
+    <path d="M360 572 L322 650 L362 668 L344 700 L400 800" fill="none"/>
+    <path d="M440 572 L478 650 L438 668 L456 700 L400 800" fill="none"/>
+    <!-- buttons and pocket square -->
+    <circle cx="400" cy="850" r="7" fill="#2A2320"/>
+    <circle cx="400" cy="910" r="7" fill="#2A2320"/>
+    <path d="M462 770 L522 770" fill="none"/>
+    <path d="M470 770 L480 742 L492 768 L502 746 L512 770 Z" fill="#EE4F5F"/>
+    <!-- tweed flecks -->
+    <g stroke-width="3" fill="none" opacity="0.55">
+      <path d="M280 760 l10 6 M300 840 l10 -6 M270 900 l10 6 M310 960 l10 -6 M500 840 l-10 6 M520 920 l10 6 M490 960 l-10 -6 M530 700 l10 6"/>
+    </g>
+
+    <!-- neck and turtleneck collar -->
+    <rect x="368" y="490" width="64" height="70" fill="#FFDCC2"/>
+    <rect x="350" y="538" width="100" height="44" rx="18" fill="#34333F"/>
+    <path d="M362 552 L438 552 M362 566 L438 566" stroke="#5A5966" stroke-width="3" fill="none"/>
+
+    <!-- left arm: espresso, pinky out -->
+    <path d="M262 640 L196 790 L300 778" fill="none" stroke="#2A2320" stroke-width="84"/>
+    <path d="M262 640 L196 790 L300 778" fill="none" stroke="#C79A6B" stroke-width="72"/>
+    <ellipse cx="200" cy="790" rx="22" ry="16" fill="#A97C52" stroke-width="4"/>
+    <circle cx="318" cy="772" r="30" fill="#FFDCC2"/>
+    <path d="M340 768 L374 748" stroke="#2A2320" stroke-width="20" fill="none"/>
+    <path d="M340 768 L374 748" stroke="#FFDCC2" stroke-width="10" fill="none"/>
+    <!-- the tiny cup -->
+    <ellipse cx="318" cy="744" rx="40" ry="9" fill="#FFFFFF"/>
+    <path d="M294 700 L342 700 L336 738 L300 738 Z" fill="#FFFFFF"/>
+    <path d="M342 710 Q360 712 354 726 Q350 732 338 730" fill="none" stroke-width="5"/>
+    <path d="M306 686 Q298 672 308 660 Q318 648 310 634 M326 686 Q318 672 328 660 Q338 648 330 634" fill="none" stroke-width="4" opacity="0.6"/>
+
+    <!-- right arm: the raised finger -->
+    <path d="M540 640 L640 740 L662 590" fill="none" stroke="#2A2320" stroke-width="84"/>
+    <path d="M540 640 L640 740 L662 590" fill="none" stroke="#C79A6B" stroke-width="72"/>
+    <ellipse cx="640" cy="742" rx="24" ry="18" fill="#A97C52" stroke-width="4"/>
+    <path d="M668 548 L668 470" stroke="#2A2320" stroke-width="30" fill="none"/>
+    <path d="M668 548 L668 470" stroke="#FFDCC2" stroke-width="18" fill="none"/>
+    <circle cx="664" cy="566" r="34" fill="#FFDCC2"/>
+    <path d="M642 556 Q650 548 660 556 M646 574 Q654 566 664 574" fill="none" stroke-width="4"/>
+    <!-- motion lines: the point is being made -->
+    <path d="M700 470 L722 452 M708 500 L736 496 M696 444 L708 420" fill="none" stroke-width="4"/>
+
+    <!-- ears -->
+    <ellipse cx="284" cy="392" rx="20" ry="32" fill="#FFDCC2"/>
+    <ellipse cx="516" cy="392" rx="20" ry="32" fill="#FFDCC2"/>
+
+    <!-- head -->
+    <ellipse cx="400" cy="380" rx="116" ry="136" fill="#FFDCC2"/>
+
+    <!-- backwards cap -->
+    <path d="M284 320 Q284 196 400 188 Q516 196 516 320 Q400 294 284 320 Z" fill="#EE4F5F"/>
+    <path d="M372 312 Q372 274 400 272 Q428 274 428 312 Z" fill="#FFDCC2"/>
+    <path d="M378 312 L384 286 L392 308 L400 280 L408 308 L416 286 L422 312 Z" fill="#5A3A24" stroke-width="4"/>
+    <path d="M360 308 L372 290 M440 308 L428 290" fill="none" stroke-width="4"/>
+    <circle cx="400" cy="190" r="9" fill="#EE4F5F"/>
+    <path d="M330 230 Q340 262 336 306 M470 230 Q460 262 464 306" fill="none" stroke-width="3" opacity="0.5"/>
+
+    <!-- eyebrows: one flat, one very raised -->
+    <path d="M322 362 Q348 354 376 360" fill="none" stroke-width="9"/>
+    <path d="M424 352 Q452 324 484 346" fill="none" stroke-width="9"/>
+
+    <!-- half-closed, unimpressed eyes -->
+    <ellipse cx="350" cy="386" rx="20" ry="11" fill="#FFFFFF" stroke-width="4"/>
+    <circle cx="356" cy="390" r="5" fill="#2A2320" stroke="none"/>
+    <path d="M330 384 L370 384" stroke-width="6"/>
+    <ellipse cx="454" cy="384" rx="20" ry="14" fill="#FFFFFF" stroke-width="4"/>
+    <circle cx="460" cy="389" r="5" fill="#2A2320" stroke="none"/>
+    <path d="M434 378 L474 378" stroke-width="6"/>
+
+    <!-- glasses, slid down the nose to look over them -->
+    <circle cx="350" cy="430" r="30" fill="#FFFFFF" fill-opacity="0.35" stroke-width="5"/>
+    <circle cx="454" cy="430" r="30" fill="#FFFFFF" fill-opacity="0.35" stroke-width="5"/>
+    <path d="M380 432 Q402 420 424 432" fill="none" stroke-width="5"/>
+    <path d="M320 428 L288 404 M484 428 L512 404" fill="none" stroke-width="5"/>
+    <path d="M336 418 L346 410 M440 418 L450 410" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+
+    <!-- nose -->
+    <path d="M404 396 Q394 440 406 448 Q416 452 420 444" fill="none" stroke-width="5"/>
+
+    <!-- smirk -->
+    <path d="M366 480 Q398 490 430 480 Q446 474 454 460" fill="none" stroke-width="7"/>
+    <path d="M456 470 Q462 464 460 456" fill="none" stroke-width="4"/>
+
+    <!-- stubble -->
+    <g fill="#5A3A24" stroke="none" opacity="0.5">
+      <circle cx="340" cy="470" r="2.5"/><circle cx="352" cy="486" r="2.5"/><circle cx="330" cy="488" r="2.5"/>
+      <circle cx="368" cy="504" r="2.5"/><circle cx="440" cy="500" r="2.5"/><circle cx="458" cy="486" r="2.5"/>
+      <circle cx="470" cy="470" r="2.5"/><circle cx="380" cy="490" r="2.5"/><circle cx="430" cy="514" r="2.5"/>
+    </g>
+  </g>
+</svg>

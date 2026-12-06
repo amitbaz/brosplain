@@ -20,6 +20,8 @@ Install the brosplain skill/plugin from https://github.com/amitbaz/brosplain, re
 
 Or 🔗 [check the installation instructions](INSTALL.md).
 
+Not a coder? 💬 [Get it in ChatGPT](INSTALL.md#chatgpt-no-coding-needed): install it from the plugin directory, no coding needed.
+
 ## What it does
 
 A skill that turns any topic or article into a chat with an old friend who just read about it and can't wait to tell you. You're doing the laundry, stuck in traffic or waiting for pizza, and your bro explains it in simple words, with everyday examples, one short turn at a time. Never a lecture.
