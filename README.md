@@ -47,17 +47,19 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 ### After
 
-> 📍 *Friday night. A small pizza place. We're waiting by the counter.*
+> You asked what an `API` is? Easy. It's a menu that one program gives another, so it can ask for things without knowing how they're made.
 >
-> \*Points at the order screen on the wall.\* You asked what an `API` is? It's **right there**.
+> 📍 *Friday night. A small pizza place. We're waiting by the counter, under the menu board.*
 >
-> An `API` is a menu that one program gives another. Nobody walks into the kitchen.
+> \*Points at the menu board.\* That board is the API. We're one program, the kitchen is the other. We never go back there. We just order from the board.
 >
 > > 🧾 **the receipt**\
 > > ❌ go into the kitchen and cook it yourself\
 > > ✅ say "one large, extra cheese" and wait
 >
-> Your weather app does this all day. Guess how many orders it makes when you open it?
+> Your weather app does this **all day**. It doesn't measure the rain itself. It orders the forecast from another program's menu.
+>
+> Guess how many orders it makes when you open it?
 
 </td>
 </tr>
