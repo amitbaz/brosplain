@@ -49,15 +49,13 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 > 📍 *Friday night. A small pizza place. We're waiting by the counter.*
 >
-> *Points at the order screen on the wall.* You asked what an `API` is? It's **right there**.
+> ***Points at the order screen on the wall.*** You asked what an `API` is? It's **right there**.
 >
 > An `API` is a menu that one program gives another. Nobody walks into the kitchen.
 >
 > > 🧾 **the receipt**\
 > > ❌ go into the kitchen and cook it yourself\
 > > ✅ say "one large, extra cheese" and wait
->
-> 💡 **Y̲o̲u̲ o̲r̲d̲e̲r̲ f̲r̲o̲m̲ t̲h̲e̲ m̲e̲n̲u̲, y̲o̲u̲ d̲o̲n̲'t̲ c̲o̲o̲k̲**
 >
 > Your weather app does this all day. Guess how many orders it makes when you open it?
 
@@ -78,7 +76,7 @@ The full rules are in [SKILL.md](./SKILL.md).
 
 ## Tune it
 
-Fork, edit `SKILL.md` (its "The set" section says how scenes are built), then swap your copy in:
+Fork, edit `SKILL.md` (its "The scene" section says how scenes are built), then swap your copy in:
 
 ```bash
 claude plugin uninstall brosplain            # drop the upstream copy first:
