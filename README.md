@@ -28,6 +28,10 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 ## What changes
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
 ### Before
 
 > Great question! An API (Application Programming Interface) is a set of protocols and definitions that allows software applications to communicate with each other. Here are the key concepts:
@@ -37,6 +41,9 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 > - **Authentication:** API keys or tokens control access
 >
 > In summary, APIs act as intermediaries between systems. Let me know if you'd like to dive deeper!
+
+</td>
+<td width="50%" valign="top">
 
 ### After
 
@@ -55,6 +62,10 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 > 💡 **Y̲o̲u̲ o̲r̲d̲e̲r̲ f̲r̲o̲m̲ t̲h̲e̲ m̲e̲n̲u̲, y̲o̲u̲ d̲o̲n̲'t̲ c̲o̲o̲k̲**
 >
 > Your weather app does this all day. Guess how many orders it makes when you open it?
+
+</td>
+</tr>
+</table>
 
 ## Why it helps
 
