@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 evals/results/
+
+# local helper skills (kept out of the plugin; claude.ai picks up every SKILL.md in the repo)
+.claude/skills/
+skills-lock.json
