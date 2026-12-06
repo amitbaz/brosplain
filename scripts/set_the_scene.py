@@ -8,7 +8,9 @@ time, so this script rolls real dice and prints ingredients (not lines):
 
 - three candidate sets, so the model can pick the one whose everyday life
   best holds the idea (the set should help explain it, not get in the way);
-- two ways to open, so the conversation doesn't fall into one template.
+- two ways to open, and the layout of the opening (what comes first on screen,
+  and whether the 💡 line comes now or later), so the conversation doesn't
+  fall into one template.
 
 No real places: no city, neighborhood, street, train line or business name.
 
@@ -209,6 +211,17 @@ OPENINGS = [
     "already talking: you're in the middle of talking about something here, and it reminds you of the idea",
 ]
 
+FIRST_ON_SCREEN = [
+    "your voice: the very first line is you talking, mid-thought; the 📍 line that places you comes after",
+    "an action: the first line is a 🤙 line, you doing something; then your voice, then one 📍 line",
+    "the place: one 📍 line that says when and where, then straight into your voice (not a second 📍 line)",
+]
+
+KEY_LINE = [
+    "in this reply, as the punchline of the first idea",
+    "not yet: keep the 💡 line for a later reply, when the idea has fully clicked",
+]
+
 CAST = "just you (the bro) and your friend (the user); strangers stay in the background; never give your friend a name"
 
 
@@ -232,6 +245,10 @@ def main() -> None:
     print("Two ways to open. Pick the one that fits this idea better:")
     for i, o in enumerate(random.sample(OPENINGS, 2), 1):
         print(f"  {i}. {o}")
+    print()
+    print("The layout of the opening (dealt, so it doesn't look like last time):")
+    print(f"  first on screen: {random.choice(FIRST_ON_SCREEN)}")
+    print(f"  the 💡 line:      {random.choice(KEY_LINE)}")
     print()
     print(f"cast:     {CAST}")
     print("reminder: ingredients, not lines. Use things for what they really are. No real places. Simple words.")
