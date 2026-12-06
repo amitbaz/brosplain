@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-topic-prompt-engineering
+expected_outcome: |
+  An in-character opening turn, laid out like a lived-in moment (📍 establishing line saying when and where, in an everyday-life set with the two friends together, short spoken chunks, 🤙 action lines and 📍 surroundings lines on their own lines, no name for the user, bold for stressed words, an example in a napkin/phone block), as an old friend (no real place named), starting to explain prompt engineering in plain words with an everyday example, short, no lists or headers, ending in a way that invites the user to reply.
