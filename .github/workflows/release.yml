@@ -1,0 +1,97 @@
+# Releases the skill whenever the version in .claude-plugin/plugin.json changes.
+# The release carries brosplain.zip (a brosplain/ folder with SKILL.md and scripts/),
+# which the Gemini app and ChatGPT workspaces install from.
+# If SKILL.md or scripts/ change without a version bump, the run fails as a reminder.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - SKILL.md
+      - scripts/**
+      - .claude-plugin/plugin.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(jq -r '.version // empty' .claude-plugin/plugin.json)
+          if [ -z "$version" ]; then
+            echo "::error file=.claude-plugin/plugin.json::No \"version\" field."
+            exit 1
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=.claude-plugin/plugin.json::Version \"$version\" isn't MAJOR.MINOR.PATCH."
+            exit 1
+          fi
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this version is already released
+        id: check
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/$TAG" > /dev/null; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$TAG" HEAD -- SKILL.md scripts; then
+            echo "$TAG is already released and the skill hasn't changed since. Nothing to do."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error file=.claude-plugin/plugin.json::SKILL.md or scripts/ changed since $TAG, but the version wasn't bumped. Bump \"version\" in .claude-plugin/plugin.json to release it (see the versioning rules in CLAUDE.md)."
+            exit 1
+          fi
+
+      - name: Build brosplain.zip
+        if: steps.check.outputs.release == 'true'
+        run: |
+          mkdir -p dist/brosplain
+          cp SKILL.md dist/brosplain/
+          cp -R scripts dist/brosplain/
+          find dist -name __pycache__ -type d -prune -exec rm -rf {} +
+          find dist \( -name '*.pyc' -o -name .DS_Store \) -delete
+          (cd dist && zip -rX brosplain.zip brosplain)
+          unzip -l dist/brosplain.zip
+
+      - name: Create the release
+        if: steps.check.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          previous=$(git tag --list 'v*' --sort=-version:refname | head -n 1)
+          {
+            echo "## What changed"
+            echo
+            if [ -n "$previous" ]; then
+              git log --no-merges --format='- %s' "$previous..HEAD" -- SKILL.md scripts
+            else
+              echo "- First release"
+            fi
+            echo
+            echo "## Install"
+            echo
+            echo "Download \`brosplain.zip\` below, unzip it, and upload the \`brosplain\` folder to the Gemini app (Customize → Skills → Create) or a ChatGPT workspace (Plugins → Skills → Add)."
+            echo "Full steps for every app are in [INSTALL.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/INSTALL.md)."
+            echo
+            echo "Always-latest link: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/brosplain.zip"
+          } > notes.md
+          gh release create "$TAG" dist/brosplain.zip \
+            --target "$GITHUB_SHA" \
+            --title "brosplain $TAG" \
+            --notes-file notes.md

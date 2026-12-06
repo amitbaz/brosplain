@@ -47,7 +47,19 @@ The terminal layout contract is the table in `SKILL.md` under "How it looks on s
 - `diff` blocks show contrasts.
 - 💡 plus bold underlined text is the key line.
 
-`evals/`, `scripts/set_the_scene.py`, the example in `SKILL.md` and the "After" sample in `README.md` all depend on this contract, so change them together. `INSTALL.md` holds the install steps per agent; keep it in step with the manifests in `.claude-plugin/`. Chat apps that take uploaded skills (the Gemini app, ChatGPT workspaces) install from `brosplain.zip` on the latest GitHub release: a `brosplain/` folder with only `SKILL.md` and `scripts/`, no `.DS_Store` or `__pycache__`. After changing either, make a new release with a fresh zip, or those users keep the old version. The README logo lives in `.github/assets/`: edit `logo.svg`, then re-render with `rsvg-convert -w 800 logo.svg -o logo.png` (the bubble text uses Chalkboard SE, which ships with macOS).
+`evals/`, `scripts/set_the_scene.py`, the example in `SKILL.md` and the "After" sample in `README.md` all depend on this contract, so change them together. `INSTALL.md` holds the install steps per agent; keep it in step with the manifests in `.claude-plugin/`. The README logo lives in `.github/assets/`: edit `logo.svg`, then re-render with `rsvg-convert -w 800 logo.svg -o logo.png` (the bubble text uses Chalkboard SE, which ships with macOS).
+
+## Versioning and releases
+
+One version number covers every install route. It lives in `.claude-plugin/plugin.json` (`"version"`), and only there: not in `marketplace.json` too. Claude Code plugin users get an update only when it changes, and pushing a new version to `main` makes `.github/workflows/release.yml` tag `vX.Y.Z` and publish a GitHub release with `brosplain.zip` (a `brosplain/` folder holding only `SKILL.md` and `scripts/`). The Gemini app and ChatGPT workspaces install from that zip.
+
+**Any commit that changes `SKILL.md` or `scripts/` also bumps the version, in the same commit.** If you forget, the workflow fails with a reminder and nothing is released. Pick the bump by what a user of the skill would notice:
+
+- **Major** (`2.0.0`): the conversation looks or starts differently in a way people have to relearn. That means changing the on-screen layout contract (markers, colors, block types), how it's invoked, or dropping something it used to do.
+- **Minor** (`1.1.0`): something new they'll notice. New sets or props in `set_the_scene.py`, a new rule that changes how the bro talks, a new script, better handling of a language.
+- **Patch** (`1.0.1`): fixes and small tweaks. Wording in `SKILL.md`, a bug in a script, tighter phrasing of an existing rule.
+
+Changes only to `README.md`, `INSTALL.md`, `CLAUDE.md`, `evals/` or `.github/` don't touch the version and don't make a release.
 
 ## Rules that came from the user's feedback
 
