@@ -27,6 +27,20 @@ npx skills add amitbaz/brosplain -g -a claude-code
 
 Turn on code execution in **Settings → Capabilities** so the skill can run its scripts.
 
+## Gemini app
+
+No terminal needed. Do this once, on a computer: uploading a skill works only on [gemini.google.com](https://gemini.google.com) or the Gemini Mac app.
+
+1. Download [brosplain.zip](https://github.com/amitbaz/brosplain/releases/latest/download/brosplain.zip) and unzip it. You get a folder named `brosplain`.
+2. In Gemini, open **Customize → Skills**, click **Create**, and upload the `brosplain` folder.
+3. In any chat, on the web or in the phone app, type `/brosplain` and then a topic or a link.
+
+To give it to someone else, click **Share** on the skill and enter their email. They open the email, click **Open**, then **Add skill**. Skills need a personal Google account and an age of 18 or over.
+
+## ChatGPT (Business, Enterprise, Edu)
+
+Skills in ChatGPT are only on workspace plans for now. Download and unzip [brosplain.zip](https://github.com/amitbaz/brosplain/releases/latest/download/brosplain.zip), then go to **Plugins → Skills → Add → Upload from your computer**.
+
 ## Codex and Antigravity
 
 ```bash

@@ -47,7 +47,7 @@ The terminal layout contract is the table in `SKILL.md` under "How it looks on s
 - `diff` blocks show contrasts.
 - 💡 plus bold underlined text is the key line.
 
-`evals/`, `scripts/set_the_scene.py`, the example in `SKILL.md` and the "After" sample in `README.md` all depend on this contract, so change them together. `INSTALL.md` holds the install steps per agent; keep it in step with the manifests in `.claude-plugin/`. The README logo lives in `.github/assets/`: edit `logo.svg`, then re-render with `rsvg-convert -w 800 logo.svg -o logo.png` (the bubble text uses Chalkboard SE, which ships with macOS).
+`evals/`, `scripts/set_the_scene.py`, the example in `SKILL.md` and the "After" sample in `README.md` all depend on this contract, so change them together. `INSTALL.md` holds the install steps per agent; keep it in step with the manifests in `.claude-plugin/`. Chat apps that take uploaded skills (the Gemini app, ChatGPT workspaces) install from `brosplain.zip` on the latest GitHub release: a `brosplain/` folder with only `SKILL.md` and `scripts/`, no `.DS_Store` or `__pycache__`. After changing either, make a new release with a fresh zip, or those users keep the old version. The README logo lives in `.github/assets/`: edit `logo.svg`, then re-render with `rsvg-convert -w 800 logo.svg -o logo.png` (the bubble text uses Chalkboard SE, which ships with macOS).
 
 ## Rules that came from the user's feedback
 
