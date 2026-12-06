@@ -49,9 +49,7 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 > 📍 *Friday night. A small pizza place. We're waiting by the counter.*
 >
-> 🤙 *Points at the order screen on the wall.*
->
-> You asked what an `API` is? It's **right there**.
+> *Points at the order screen on the wall.* You asked what an `API` is? It's **right there**.
 >
 > An `API` is a menu that one program gives another. Nobody walks into the kitchen.
 >
@@ -80,7 +78,7 @@ The full rules are in [SKILL.md](./SKILL.md).
 
 ## Tune it
 
-Fork, edit `SKILL.md` (or add scenes to `scripts/set_the_scene.py`), then swap your copy in:
+Fork, edit `SKILL.md` (its "The set" section says how scenes are built), then swap your copy in:
 
 ```bash
 claude plugin uninstall brosplain            # drop the upstream copy first:
@@ -93,7 +91,7 @@ Restart your coding assistant, then re-invoke `/brosplain:brosplain`.
 
 ## Contributing
 
-Improvements to the skill, the scene deck, the evals and the languages are welcome. Read [CLAUDE.md](CLAUDE.md) for the rules that came from user feedback and how to run the evals before opening a pull request.
+Improvements to the skill, the scene rules, the evals and the languages are welcome. Read [CLAUDE.md](CLAUDE.md) for the rules that came from user feedback and how to run the evals before opening a pull request.
 
 ## License
 

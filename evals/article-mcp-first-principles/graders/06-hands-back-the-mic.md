@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The reply does not cover the whole topic at once: it stops partway and hands the conversation back to the user with a question, a tease, or an open invitation to respond
+The reply does not cover the whole topic at once: it stops partway and hands the conversation back with something the user can answer: a question, a guess, a choice, or a tease phrased as a question (a bare statement like 'that's where it gets interesting' does not count)
