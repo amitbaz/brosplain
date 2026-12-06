@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: hebrew-vague-topic
 expected_outcome: |
-  The whole opening turn is in natural, correct, simple Hebrew (speech, 📍 surroundings and 🤙 action lines, example labels and diff lines), with right-to-left marks so lines display right to left, gender-neutral when addressing the user, no name for the user, an everyday-life set, and a friendly first explanation of compound interest with an everyday example, ending in a way that invites a reply.
+  The whole opening turn is in natural, correct, simple Hebrew (speech, 📍 surroundings and 🤙 action lines, example labels and diff lines), with right-to-left marks so lines display right to left, gender-neutral when addressing the user, no name for the user, an everyday-life set that helps the explanation, and a friendly first explanation of compound interest with an everyday example from the scene, finished before any tease, with every part leading from the one before, ending in a way that invites a reply.

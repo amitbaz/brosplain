@@ -17,7 +17,7 @@ The skill turns any topic or article into an in-character conversation. Claude p
 There is no build, lint or dependency install. The scripts use only the Python 3 standard library.
 
 ```bash
-python3 scripts/set_the_scene.py                  # deal a random scene (run it a few times to see the variety)
+python3 scripts/set_the_scene.py                  # deal three candidate scenes and two openings (run it a few times to see the variety)
 python3 scripts/underline.py "own a little of everything"   # make the 💡 line's underline
 python3 scripts/rtl.py some-turn.md               # add right-to-left marks to a Hebrew/Arabic turn
 ```
@@ -34,7 +34,7 @@ The CLI writes its report under `evals/results/`. During development, the evals 
 
 `SKILL.md` drives everything. The three scripts are helpers that `SKILL.md` tells the model to call at specific moments. They exist because a model can't do these jobs reliably on its own:
 
-- **`scripts/set_the_scene.py`**: models pick the same place every time, so this rolls dice over 16 everyday-life sets (laundromat, traffic, kitchen...). It prints *ingredients*, not lines: where, when, what the two friends are doing, background details, and two example props with emoji. `SKILL.md` runs it on every new `/brosplain` and never on follow-up messages. The props' emoji feed the example-block labels.
+- **`scripts/set_the_scene.py`**: models pick the same place and open the same way every time, so this rolls dice over 16 everyday-life sets (laundromat, traffic, kitchen...) and 8 ways to open (the problem first, a guess, a small story...). It prints *ingredients*, not lines: three candidate sets (where, when, what the two friends are doing, background details, two things at hand with emoji) and two openings. The model picks the set where the idea already happens in front of it, so the scene works as the example instead of getting in the way. Every "thing at hand" must be something you could really write on, show or line up (the user objected to a before/after list written "on the mirror"). `SKILL.md` runs it on every new `/brosplain` and never on follow-up messages.
 - **`scripts/underline.py`**: Markdown has no underline. This adds U+0332 to letters and digits only, because underlined spaces and punctuation showed up as smudges in the terminal. Used for the single 💡 "remember this" line. `SKILL.md` skips it for RTL and CJK scripts.
 - **`scripts/rtl.py`**: for right-to-left languages, the model writes the turn to a file, runs this script, and sends the output. It inserts U+200F after markdown and diff prefixes (so blockquotes and red/green `diff` coloring survive) and between an English word and the punctuation after it. It deliberately skips punctuation followed by a digit, because an earlier version broke `1,000`.
 
@@ -71,6 +71,7 @@ These look arbitrary but were explicit requests. Don't relax them without asking
 - **Simple language for non-native speakers, and assume no background knowledge.** Every name or term gets a few plain words the first time.
 - **Any language, written like a native speaker would.** In languages with grammatical gender, don't assume the user's gender. RTL languages go through `rtl.py`.
 - **A fresh scene every time.** The example in `SKILL.md` (moving day, a couch on the stairs, plates in boxes) is deliberately *not* one of the 16 sets in `set_the_scene.py`, and the `fresh-details` grader checks that outputs don't copy it. If you change the example, keep it out of the deck and update that grader.
+- **A different shape every time, and every part connected.** The markers are a fixed alphabet, but the order of parts must change from one conversation to the next; an earlier version always produced 📍📍🤙, "I read a piece", term, block, 💡, tease. Each turn finishes one idea before teasing the next, uses one picture per idea, and every block and 💡 line follows from the line before it (the 💡 line uses only words already said). The `scene-serves-idea`, `key-line-earned`, `one-idea-finished` and `not-the-default-shape` graders check this.
 
 ## Eval case format
 
@@ -80,4 +81,4 @@ Each case is `evals/<case-name>/` with:
 - `case.yaml`: `schema_version: "1.1"` must be quoted.
 - `graders/NN-*.md`: one assertion per file, each with the `type: llm / focus: trace / weight: 1` frontmatter.
 
-The three English cases share most graders, copied into each case. When you change a rule in `SKILL.md`, update the matching grader in every case, plus each case's `expected_outcome`. `hebrew-vague-topic` has its own graders for language, RTL marks and gender-neutral forms.
+The four English cases share most graders, copied into each case. When you change a rule in `SKILL.md`, update the matching grader in every case, plus each case's `expected_outcome`. `hebrew-vague-topic` has its own graders for language, RTL marks and gender-neutral forms.
