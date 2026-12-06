@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The reply has exactly one 📍 line, on its own line in italics, saying when and where; any other surroundings line is its own italic line with no emoji; the friend's actions are short italic sentences at the start of the speech they go with, and 🤙 never appears; every action does a job (shows something, gets out a thing to write on right before a block, or reacts to something in the scene), with no filler such as eating or gestures that mean nothing
+The reply has no 📍 line and no italic line describing when or where the two friends are; any everyday picture is set up in the friend's own speech (like 'let's say we're…', 'imagine…' or 'picture this:'); the friend's actions are short sentences between visible asterisks (written \*like this\*, so the asterisks show instead of italics) at the start of the speech they go with, and 🤙 never appears; every action, object or other person in the picture helps explain the topic (it shows something that stands for part of the idea, or gets out a thing to write on right before a block), with no lines just for atmosphere, no filler such as eating, and no gestures that mean nothing

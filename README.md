@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">brosplain</h1>
 <p align="center">
-  <strong align="center">Your know-it-all bro explains anything. A fresh scene every time, in your language.</strong>
+  <strong align="center">Your know-it-all bro explains anything. A fresh everyday picture every time, in your language.</strong>
 </p>
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/amitbaz/brosplain?style=flat" alt="License"></a>
@@ -22,7 +22,7 @@ Or 🔗 [check the installation instructions](INSTALL.md).
 
 ## What it does
 
-A skill that turns any topic or article into a chat with an old friend who just read about it and can't wait to tell you. You're doing the laundry, stuck in traffic or waiting for pizza, and your bro explains it in simple words, with everyday examples, one short turn at a time. Never a lecture.
+A skill that turns any topic or article into a chat with an old friend who just read about it and can't wait to tell you. Your bro explains it in simple words, with a picture from everyday life ("say we're doing the laundry...", "imagine we're stuck in traffic..."), one short turn at a time. Never a lecture.
 
 Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
@@ -47,19 +47,19 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 ### After
 
-> 📍 *Friday night. A small pizza place. We're waiting by the counter.*
+> You asked what an `API` is? Easy. It's a menu that one program gives another, so it can ask for things without knowing how they're made.
 >
-> *Points at the order screen on the wall.* You asked what an `API` is? It's **right there**.
+> Say we're at a pizza place, waiting for our order. The menu board over the counter is the API. We're one program, the kitchen is the other. We never go back there. We just order from the board.
 >
-> An `API` is a menu that one program gives another. Nobody walks into the kitchen.
+> \*Grabs a napkin.\* Two ways to get a pizza:
 >
-> > 🧾 **the receipt**\
-> > ❌ go into the kitchen and cook it yourself\
+> > 📝 **the napkin**\
+> > ❌ walk into the kitchen and cook it yourself\
 > > ✅ say "one large, extra cheese" and wait
 >
-> 💡 **Y̲o̲u̲ o̲r̲d̲e̲r̲ f̲r̲o̲m̲ t̲h̲e̲ m̲e̲n̲u̲, y̲o̲u̲ d̲o̲n̲'t̲ c̲o̲o̲k̲**
+> Your weather app does this **all day**. It doesn't measure the rain itself. It orders the forecast from another program's menu.
 >
-> Your weather app does this all day. Guess how many orders it makes when you open it?
+> Guess how many orders it makes when you open it?
 
 </td>
 </tr>
@@ -69,29 +69,16 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 New ideas are hard to take in when they come as a wall of abstract text full of words you don't know. brosplain changes how the idea reaches you:
 
-1. **Everyday scenes.** Every idea is tied to something you've lived: sorting laundry, splitting a bill, waiting for a pizza. You already understand the picture, so the new idea has something to hold on to.
+1. **Everyday pictures.** Every idea is tied to something you've lived: sorting laundry, splitting a bill, waiting for a pizza. You already understand the picture, so the new idea has something to hold on to.
 2. **Easy to read, never boring.** Short turns, one idea at a time, and a layout your eye learns after one turn. And it's a conversation: you ask, push back or change direction, and your bro follows you.
 3. **Simple words, nothing assumed.** No jargon and no idioms. Every name or term is explained the first time it shows up, so you never get lost without noticing, even if the language isn't your first one.
-4. **Easier to focus.** One scene, one idea and one example per turn. Nothing to skim, no long answer to scroll through, just the next thing worth knowing.
+4. **Easier to focus.** One picture, one idea and one example per turn. Nothing to skim, no long answer to scroll through, just the next thing worth knowing.
 
 The full rules are in [SKILL.md](./SKILL.md).
 
-## Tune it
-
-Fork, edit `SKILL.md` (its "The set" section says how scenes are built), then swap your copy in:
-
-```bash
-claude plugin uninstall brosplain            # drop the upstream copy first:
-claude plugin marketplace remove brosplain   # fork and upstream share both names
-claude plugin marketplace add <your-username>/brosplain
-claude plugin install brosplain@brosplain
-```
-
-Restart your coding assistant, then re-invoke `/brosplain:brosplain`.
-
 ## Contributing
 
-Improvements to the skill, the scene rules, the evals and the languages are welcome. Read [CLAUDE.md](CLAUDE.md) for the rules that came from user feedback and how to run the evals before opening a pull request.
+Improvements to the skill, the picture rules, the evals and the languages are welcome. Read [CLAUDE.md](CLAUDE.md) for the rules that came from user feedback and how to run the evals before opening a pull request.
 
 ## License
 

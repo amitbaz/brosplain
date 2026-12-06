@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Within the first few lines the reply says when and where, in an everyday-life setting with the friend and the user together, and no real place is named
+Early in the reply, the friend sets up an everyday-life picture in their own Hebrew speech (like 'let's say we're…' or 'imagine…'), not as a stage-direction line describing where they are, and no real place is named
