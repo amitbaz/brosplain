@@ -63,6 +63,7 @@ Changes only to `README.md`, `INSTALL.md`, `CLAUDE.md`, `evals/` or `.github/` d
 These look arbitrary but were explicit requests. Don't relax them without asking:
 
 - **Be the bro, not an actor.** `SKILL.md` used to frame the assistant as an actor on a stage with the user as audience and scene partner. The user wanted it to feel like a real talk between friends, not a play, so keep theatre words (stage, audience, character, illusion, props, script) out of `SKILL.md`.
+- **The idea first, the place in the background.** The user found scenes where the setting took over: an opening about a dog that wouldn't sit, a chatbot story stacked on top, and the link between them never said. So the first spoken lines name the topic and say what it is, the bro says out loud what each thing in the place stands for, and the place gets no side stories. The `topic-first-match-said` grader checks this.
 - **No real places.** The scene and the examples name no city, country, neighborhood, street, train line or business. The skill started as an NYC café, and the user removed that.
 - **Only two people, the bro and the user.** Strangers stay in the background. The scene never decides the user's reactions or words.
 - **Never name the user unless they gave their name in the conversation.** Earlier versions kept inventing "Luke".
