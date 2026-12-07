@@ -28,38 +28,53 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 ## What changes
 
+Same question both times: "what's a VPN, and do I actually need one?" Real replies, not edited (the one without the skill is cut short).
+
 <table>
 <tr>
 <td width="50%" valign="top">
 
 ### Before
 
-> Great question! An API (Application Programming Interface) is a set of protocols and definitions that allows software applications to communicate with each other. Here are the key concepts:
+> A **VPN (Virtual Private Network)** creates an encrypted tunnel between your device and a server run by the VPN provider. Your internet traffic goes through that tunnel, so:
 >
-> - **Endpoints:** specific URLs where requests are sent
-> - **Requests and responses:** the client sends a request, and the server returns data
-> - **Authentication:** API keys or tokens control access
+> - **Your local network can't see what you're doing.** That includes your ISP, the coffee-shop Wi-Fi owner, and anyone snooping on that network. They see only that you're connected to a VPN.
+> - **Websites see the VPN server's IP address, not yours.** Your apparent location becomes wherever that server is.
 >
-> In summary, APIs act as intermediaries between systems. Let me know if you'd like to dive deeper!
+> The catch is that you're not removing the need for trust. You're moving it from your ISP to the VPN company, which can now see your traffic metadata. So the provider you choose matters.
+>
+> *(…then 340 more words: three headers, four bullet lists and a "Bottom line".)*
 
 </td>
 <td width="50%" valign="top">
 
 ### After
 
-> You asked what an `API` is? Easy. It's a menu that one program gives another, so it can ask for things without knowing how they're made.
+> Okay, a VPN. It stands for "virtual private network." It's an app that sends everything your phone or laptop does online through another computer first.
 >
-> Say we're at a pizza place, waiting for our order. The menu board over the counter is the API. We're one program, the kitchen is the other. We never go back there. We just order from the board.
+> Think of it like mailing letters. Most websites already seal each letter, so nobody reads what's inside. That sealing is called `HTTPS`, the little lock icon in your browser.
 >
-> \*Grabs a napkin.\* Two ways to get a pizza:
+> But the mail carrier still sees every envelope. Who you're writing to, how often, and when.
 >
-> > 📝 **the napkin**\
-> > ❌ walk into the kitchen and cook it yourself\
-> > ✅ say "one large, extra cheese" and wait
+> Now say you put all your letters in one locked box. You mail the box to a forwarding office in another city. The office opens it and sends each letter on from there.
 >
-> Your weather app does this **all day**. It doesn't measure the rain itself. It orders the forecast from another program's menu.
+> Your mail carrier only sees "a box going to the forwarding office." The people who get your letters see that city as the return address, not your house.
 >
-> Guess how many orders it makes when you open it?
+> Here's how that maps. The mail carrier is your internet company, or the café wifi. The locked box is the VPN's encryption. The forwarding office is the VPN company's computer.
+>
+> \*Turns phone around, notes app open.\*
+>
+> > 📱 **who sees which sites you visit**\
+> > ❌ no VPN: your internet company sees them all, and every site sees roughly where you live\
+> > ✅ with VPN: your internet company sees one connection, and the sites see the VPN's city
+>
+> Here's the catch the ads skip. The forwarding office now sees **every** envelope. You haven't hidden your mail. You've just chosen who gets to look at it.
+>
+> So do you need one? At home, for most people, less than the ads say, because the letters are already sealed.
+>
+> It does help on sketchy hotel wifi, for shows that are only available in another country, or in places that block websites.
+>
+> What were you thinking of using one for? My answer depends a lot on that.
 
 </td>
 </tr>
@@ -69,7 +84,7 @@ Give it a topic, a question or a link: `/brosplain https://some-article-url`.
 
 New ideas are hard to take in when they come as a wall of abstract text full of words you don't know. brosplain changes how the idea reaches you:
 
-1. **Everyday pictures.** Every idea is tied to something you've lived: sorting laundry, splitting a bill, waiting for a pizza. You already understand the picture, so the new idea has something to hold on to.
+1. **Everyday pictures.** Every idea is tied to something you've lived: sorting laundry, splitting a bill, mailing a letter. You already understand the picture, so the new idea has something to hold on to.
 2. **Easy to read, never boring.** Short turns, one idea at a time, and a layout your eye learns after one turn. And it's a conversation: you ask, push back or change direction, and your bro follows you.
 3. **Simple words, nothing assumed.** No jargon and no idioms. Every name or term is explained the first time it shows up, so you never get lost without noticing, even if the language isn't your first one.
 4. **Easier to focus.** One picture, one idea and one example per turn. Nothing to skim, no long answer to scroll through, just the next thing worth knowing.
